@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Create Complaint - Smart Legal Assistant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-file-alt"></i> Create New Complaint</h1>
+        <p>Provide details about your complaint and we'll generate a formal letter</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-edit"></i> Complaint Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Personal Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3"><i class="fas fa-user"></i> Your Information</h6>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.user_name.id_for_label }}" class="form-label">
+                                        Full Name <span class="text-danger">*</span>
+                                    </label>
+                                    {{ form.user_name }}
+                                    {% if form.user_name.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.user_name.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.user_email.id_for_label }}" class="form-label">
+                                        Email <span class="text-danger">*</span>
+                                    </label>
+                                    {{ form.user_email }}
+                                    {% if form.user_email.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.user_email.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.user_phone.id_for_label }}" class="form-label">Phone Number</label>
+                                    {{ form.user_phone }}
+                                    {% if form.user_phone.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.user_phone.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.user_address.id_for_label }}" class="form-label">Address</label>
+                                    {{ form.user_address }}
+                                    {% if form.user_address.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.user_address.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <!-- Complaint Details Section -->
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3"><i class="fas fa-briefcase"></i> Complaint Details</h6>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.complaint_type.id_for_label }}" class="form-label">
+                                    Type of Complaint <span class="text-danger">*</span>
+                                </label>
+                                {{ form.complaint_type }}
+                                <small class="form-text text-muted">Select the category that best describes your complaint</small>
+                                {% if form.complaint_type.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.complaint_type.errors %}{{ error }}{% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.title.id_for_label }}" class="form-label">
+                                    Complaint Title <span class="text-danger">*</span>
+                                </label>
+                                {{ form.title }}
+                                <small class="form-text text-muted">Brief title (e.g., "Cybercrime - Online Fraud")</small>
+                                {% if form.title.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.title.errors %}{{ error }}{% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.description.id_for_label }}" class="form-label">
+                                    Detailed Description <span class="text-danger">*</span>
+                                </label>
+                                {{ form.description }}
+                                <small class="form-text text-muted">Provide comprehensive details about the issue, what happened, and how you were affected</small>
+                                {% if form.description.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.description.errors %}{{ error }}{% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <!-- Incident Details Section -->
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3"><i class="fas fa-calendar"></i> Incident Details</h6>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.incident_date.id_for_label }}" class="form-label">
+                                        Date of Incident <span class="text-danger">*</span>
+                                    </label>
+                                    {{ form.incident_date }}
+                                    {% if form.incident_date.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.incident_date.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.incident_location.id_for_label }}" class="form-label">
+                                        Location of Incident <span class="text-danger">*</span>
+                                    </label>
+                                    {{ form.incident_location }}
+                                    {% if form.incident_location.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.incident_location.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-arrow-right"></i> Generate Complaint Letter
+                            </button>
+                            <a href="{% url 'home' %}" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-question-circle"></i> Tips for Filing a Complaint</h5>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Be Specific:</strong> Provide exact dates, names, and details of the incident</li>
+                        <li><strong>Be Clear:</strong> Explain what happened and how it affected you</li>
+                        <li><strong>Document:</strong> Mention any evidence or documentation you have</li>
+                        <li><strong>Be Professional:</strong> Use polite and formal language</li>
+                        <li><strong>Contact Details:</strong> Ensure your contact information is correct for follow-up</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Update department suggestion when complaint type changes
+document.getElementById('complaintTypeSelect').addEventListener('change', function() {
+    const complaintType = this.value;
+    if (!complaintType) return;
+    
+    fetch(`/api/department-suggestion/?type=${complaintType}`)
+        .then(response => response.json())
+        .then(data => {
+            console.log('Department Suggestion:', data);
+            // You can display this information in a tooltip or info box
+        })
+        .catch(error => console.error('Error:', error));
+});
+</script>
+{% endblock %}

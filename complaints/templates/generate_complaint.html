@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Generated Complaint - Smart Legal Assistant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-file-check"></i> Your Complaint Letter</h1>
+        <p>Review your generated formal complaint letter</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-10">
+            <!-- Complaint Preview -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-file-alt"></i> Formal Complaint Letter</h5>
+                </div>
+                <div class="card-body">
+                    <div style="background-color: white; padding: 30px; border: 1px solid #ddd; min-height: 500px; font-family: 'Times New Roman', serif;">
+                        <pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit;">{{ complaint.generated_complaint }}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Complaint Information -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-info-circle"></i> Complaint Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Complaint Type:</strong> {{ complaint.complaint_type.name }}</p>
+                            <p><strong>Title:</strong> {{ complaint.title }}</p>
+                            <p><strong>Status:</strong> <span class="badge badge-{{ complaint.status }}">{{ complaint.get_status_display }}</span></p>
+                            <p><strong>Created:</strong> {{ complaint.created_at|date:"d-m-Y H:i" }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-building"></i> Suggested Department</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Department:</strong></p>
+                            <p class="text-primary">{{ complaint.suggested_department }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-download"></i> Next Steps</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-4">Choose how you'd like to proceed with your complaint:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="btn-group-vertical w-100" role="group">
+                                <a href="{% url 'download_txt' complaint.id %}" class="btn btn-outline-primary mb-2">
+                                    <i class="fas fa-file-word"></i> Download as Text (.txt)
+                                </a>
+                                <a href="{% url 'download_pdf' complaint.id %}" class="btn btn-outline-primary mb-2">
+                                    <i class="fas fa-file-pdf"></i> Download as PDF (.pdf)
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-success w-100 mb-2" onclick="submitComplaint({{ complaint.id }})">
+                                <i class="fas fa-paper-plane"></i> Submit to Department
+                            </button>
+                            <a href="{% url 'create_complaint' %}" class="btn btn-secondary w-100">
+                                <i class="fas fa-plus"></i> Create Another Complaint
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Helpful Information -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb"></i> How to Proceed</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-3">
+                        <strong>Print Option:</strong> You can download the file and print it to submit physically to the concerned department.
+                    </div>
+                    
+                    <h6>Steps:</h6>
+                    <ol>
+                        <li>Download your complaint letter (PDF or Text format)</li>
+                        <li>Print or send the file to the suggested department</li>
+                        <li>Keep a copy for your records</li>
+                        <li>Track the status in your dashboard</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function submitComplaint(complaintId) {
+    if (!confirm('Are you sure you want to submit this complaint? This will send it to the suggested department.')) {
+        return;
+    }
+    
+    fetch(`/complaints/${complaintId}/submit/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert(`Complaint submitted successfully!\nReference ID: ${data.reference_id}`);
+            location.reload();
+        } else {
+            alert(`Error: ${data.error}`);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while submitting the complaint.');
+    });
+}
+
+function printComplaint() {
+    window.print();
+}
+</script>
+{% endblock %}
